@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oploop-mr"
+version = "1.0.0"
+description = "Operator-Conditioned Weight-Shared Unfolding for Cross-Protocol Multi-Coil MRI Reconstruction"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Yu Deng", email = "25171111430@stu.xidian.edu.cn" },
+    { name = "Yangyang Li", email = "yyli@xidian.edu.cn" },
+    { name = "Lingling Li", email = "llli@xidian.edu.cn" },
+    { name = "Ronghua Shang", email = "rhshang@mail.xidian.edu.cn" },
+    { name = "Licheng Jiao", email = "lchjiao@mail.xidian.edu.cn" },
+]
+
+[project.urls]
+Homepage = "https://github.com/XDU-AI-LYYLab/OpLoop-MR"
+Repository = "https://github.com/XDU-AI-LYYLab/OpLoop-MR"
+keywords = [
+    "mri-reconstruction",
+    "parallel-imaging",
+    "deep-unfolding",
+    "state-space-models",
+    "coil-sensitivity-calibration",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "h5py>=3.8.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+triton = [
+    "triton>=2.1.0",
+]
+dev = [
+    "pytest>=7.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oploop_mr*"]
+exclude = ["tests*", "scripts*", "assets*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,7 @@
+torch>=2.1.0
+numpy>=1.24.0
+scipy>=1.10.0
+h5py>=3.8.0
+tqdm>=4.65.0
+# Optional GPU acceleration for the 4-way diagonal SSM scan (Linux/CUDA only):
+# triton>=2.1.0
